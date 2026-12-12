@@ -320,7 +320,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-pass-slug="thorong-la">
     <section class="pass-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -335,9 +335,9 @@
         <h1>Thorong La Pass Live Road Status &amp; Conditions</h1>
         
         <div class="pass-status-row">
-          <span class="status-badge status-open">✓ OPEN</span>
+          <span class="status-badge status-unverified">⚪ STATUS UNVERIFIED</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
-          <span style="color:var(--hero-muted); font-size:0.92rem;">Updated 1915 min ago</span>
+          <span style="color:var(--hero-muted); font-size:0.92rem;">Status unverified — awaiting live DOT feed</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">Elevation: 5416 m (17769 ft)</span>
         </div>
@@ -440,8 +440,10 @@
       }).addTo(map);
 
       var marker = L.marker([28.7944, 83.9356]).addTo(map);
-      marker.bindPopup("<b>Thorong La Pass</b><br>Elevation: 5416m (17769ft)<br>Status: OPEN").openPopup();
+      marker.bindPopup("<b>Thorong La Pass</b><br>Elevation: 5416m (17769ft)<br>Status: UNVERIFIED").openPopup();
     });
   </script>
+  <script src="/units-toggle.js" defer></script>
+  <script src="/live-passes.js" defer></script>
 </body>
 </html>

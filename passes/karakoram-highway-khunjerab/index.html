@@ -321,7 +321,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-pass-slug="karakoram-highway-khunjerab">
     <section class="pass-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -337,9 +337,9 @@
         <h1>Khunjerab Pass (Karakoram Highway) Live Road Status &amp; Conditions</h1>
         
         <div class="pass-status-row">
-          <span class="status-badge status-open">✓ OPEN</span>
+          <span class="status-badge status-unverified">⚪ STATUS UNVERIFIED</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
-          <span style="color:var(--hero-muted); font-size:0.92rem;">Updated 1945 min ago</span>
+          <span style="color:var(--hero-muted); font-size:0.92rem;">Status unverified — awaiting live DOT feed</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">Elevation: 4693 m (15397 ft)</span>
         </div>
@@ -463,8 +463,10 @@
       }).addTo(map);
 
       var marker = L.marker([36.8497, 75.4244]).addTo(map);
-      marker.bindPopup("<b>Khunjerab Pass (Karakoram Highway)</b><br>Elevation: 4693m (15397ft)<br>Status: OPEN").openPopup();
+      marker.bindPopup("<b>Khunjerab Pass (Karakoram Highway)</b><br>Elevation: 4693m (15397ft)<br>Status: UNVERIFIED").openPopup();
     });
   </script>
+  <script src="/units-toggle.js" defer></script>
+  <script src="/live-passes.js" defer></script>
 </body>
 </html>

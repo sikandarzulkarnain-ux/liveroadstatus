@@ -8,6 +8,35 @@ export default defineConfig({
     {
       name: 'api-subscribe-middleware',
       configureServer(server) {
+        server.middlewares.use('/api/passes', async (req, res, next) => {
+          if (req.method !== 'GET') return next();
+          try {
+            const url = new URL(req.url || '/', 'http://localhost');
+            const params = url.searchParams;
+            const mod = await server.ssrLoadModule('/functions/lib/livePasses.ts');
+            const result = await mod.queryLivePasses(
+              {
+                slug: params.get('slug') || undefined,
+                slugs: params.get('slugs') || undefined,
+                q: params.get('q') || undefined,
+                status: params.get('status') || undefined,
+                country: params.get('country') || undefined,
+                region: params.get('region') || undefined,
+                limit: params.get('limit') ? Number(params.get('limit')) : undefined,
+                includeAlerts: params.get('alerts') !== '0',
+              },
+              { WSDOT_API_ACCESS_CODE: process.env.WSDOT_API_ACCESS_CODE || '' }
+            );
+            res.statusCode = 'error' in result ? (result.status || 404) : 200;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'public, max-age=60');
+            res.end(JSON.stringify('error' in result ? { success: false, error: result.error } : { success: true, ...result }));
+          } catch (err: any) {
+            res.statusCode = 500;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify({ success: false, error: err?.message || 'Dev live passes error' }));
+          }
+        });
         server.middlewares.use('/api/subscribe', (req, res, next) => {
           if (req.method === 'POST') {
             let body = '';

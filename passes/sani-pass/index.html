@@ -320,7 +320,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-pass-slug="sani-pass">
     <section class="pass-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -335,9 +335,9 @@
         <h1>Sani Pass Live Road Status &amp; Conditions</h1>
         
         <div class="pass-status-row">
-          <span class="status-badge status-restricted">⚠️ RESTRICTED</span>
+          <span class="status-badge status-unverified">⚪ STATUS UNVERIFIED</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
-          <span style="color:var(--hero-muted); font-size:0.92rem;">Updated 1975 min ago</span>
+          <span style="color:var(--hero-muted); font-size:0.92rem;">Status unverified — awaiting live DOT feed</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">Elevation: 2876 m (9436 ft)</span>
         </div>
@@ -426,8 +426,10 @@
       }).addTo(map);
 
       var marker = L.marker([-29.5844, 29.2867]).addTo(map);
-      marker.bindPopup("<b>Sani Pass</b><br>Elevation: 2876m (9436ft)<br>Status: RESTRICTED").openPopup();
+      marker.bindPopup("<b>Sani Pass</b><br>Elevation: 2876m (9436ft)<br>Status: UNVERIFIED").openPopup();
     });
   </script>
+  <script src="/units-toggle.js" defer></script>
+  <script src="/live-passes.js" defer></script>
 </body>
 </html>

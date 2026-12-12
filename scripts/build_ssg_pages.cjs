@@ -145,11 +145,13 @@ const regionMap = {
 // 3. Pass Page HTML Generator
 function renderPassPage(pass) {
   const elevFt = Math.round(pass.elevation_m * 3.28084);
-  const statusUpper = pass.status.toUpperCase();
-  const statusBadgeClass = pass.status === 'open' ? 'status-open' : pass.status === 'restricted' ? 'status-restricted' : pass.status === 'closed' ? 'status-closed' : 'status-unverified';
-  const statusLabel = pass.status === 'open' ? '✓ OPEN' : pass.status === 'restricted' ? '⚠️ RESTRICTED' : pass.status === 'closed' ? '⛔ CLOSED' : '⚪ STATUS UNVERIFIED';
+  const isFresh = pass.last_verified_at && (Date.now() - new Date(pass.last_verified_at).getTime()) <= 2 * 60 * 60 * 1000;
+  const effectiveStatus = isFresh ? pass.status : 'unverified';
+  const statusUpper = effectiveStatus.toUpperCase();
+  const statusBadgeClass = effectiveStatus === 'open' ? 'status-open' : effectiveStatus === 'restricted' ? 'status-restricted' : effectiveStatus === 'closed' ? 'status-closed' : 'status-unverified';
+  const statusLabel = effectiveStatus === 'open' ? '✓ OPEN' : effectiveStatus === 'restricted' ? '⚠️ RESTRICTED' : effectiveStatus === 'closed' ? '⛔ CLOSED' : '⚪ STATUS UNVERIFIED';
 
-  const relativeTime = pass.last_verified_at 
+  const relativeTime = isFresh && pass.last_verified_at
     ? `Updated ${Math.max(1, Math.round((Date.now() - new Date(pass.last_verified_at).getTime()) / (60 * 1000)))} min ago`
     : 'Status unverified — awaiting live DOT feed';
 
@@ -502,7 +504,7 @@ function renderPassPage(pass) {
     </div>
   </header>
 
-  <main>
+  <main data-pass-slug="${pass.slug}">
     <section class="pass-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -625,6 +627,8 @@ function renderPassPage(pass) {
       marker.bindPopup("<b>${pass.name.replace(/"/g, '\\"')}</b><br>Elevation: ${pass.elevation_m}m (${elevFt}ft)<br>Status: ${statusUpper}").openPopup();
     });
   </script>
+  <script src="/units-toggle.js" defer></script>
+  <script src="/live-passes.js" defer></script>
 </body>
 </html>`;
 }

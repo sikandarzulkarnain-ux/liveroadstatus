@@ -321,7 +321,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-pass-slug="col-de-la-faucille">
     <section class="pass-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -337,9 +337,9 @@
         <h1>Col de la Faucille Live Road Status &amp; Conditions</h1>
         
         <div class="pass-status-row">
-          <span class="status-badge status-open">✓ OPEN</span>
+          <span class="status-badge status-unverified">⚪ STATUS UNVERIFIED</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
-          <span style="color:var(--hero-muted); font-size:0.92rem;">Updated 1885 min ago</span>
+          <span style="color:var(--hero-muted); font-size:0.92rem;">Status unverified — awaiting live DOT feed</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">Elevation: 1323 m (4341 ft)</span>
         </div>
@@ -463,8 +463,10 @@
       }).addTo(map);
 
       var marker = L.marker([46.3686, 6.0194]).addTo(map);
-      marker.bindPopup("<b>Col de la Faucille</b><br>Elevation: 1323m (4341ft)<br>Status: OPEN").openPopup();
+      marker.bindPopup("<b>Col de la Faucille</b><br>Elevation: 1323m (4341ft)<br>Status: UNVERIFIED").openPopup();
     });
   </script>
+  <script src="/units-toggle.js" defer></script>
+  <script src="/live-passes.js" defer></script>
 </body>
 </html>

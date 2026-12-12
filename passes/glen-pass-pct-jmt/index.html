@@ -321,7 +321,7 @@
     </div>
   </header>
 
-  <main>
+  <main data-pass-slug="glen-pass-pct-jmt">
     <section class="pass-hero">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -337,9 +337,9 @@
         <h1>Glen Pass (PCT / JMT) Live Road Status &amp; Conditions</h1>
         
         <div class="pass-status-row">
-          <span class="status-badge status-unverified">⚪ STATUS UNVERIFIED</span>
+          <span class="status-badge status-open">✓ OPEN</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
-          <span style="color:var(--hero-muted); font-size:0.92rem;">Status unverified — awaiting live DOT feed</span>
+          <span style="color:var(--hero-muted); font-size:0.92rem;">Updated 1 min ago</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">&bull;</span>
           <span style="color:var(--hero-muted); font-size:0.92rem;">Elevation: 6 m (20 ft)</span>
         </div>
@@ -389,7 +389,7 @@
         <aside class="sidebar-col">
           <div class="info-card official-box">
             <h3>Official DOT Feed Source</h3>
-            <p>Verification authority: <strong>Caltrans QuickMap (California DOT)</strong>.</p>
+            <p>Verification authority: <strong>Caltrans District 2 QuickMap</strong>.</p>
             <a href="https://quickmap.dot.ca.gov/" target="_blank" rel="noopener noreferrer" class="btn-official">Visit Official Authority Feed &rarr;</a>
           </div>
 
@@ -463,8 +463,10 @@
       }).addTo(map);
 
       var marker = L.marker([40.166, -106.272]).addTo(map);
-      marker.bindPopup("<b>Glen Pass (PCT / JMT)</b><br>Elevation: 6m (20ft)<br>Status: UNVERIFIED").openPopup();
+      marker.bindPopup("<b>Glen Pass (PCT / JMT)</b><br>Elevation: 6m (20ft)<br>Status: OPEN").openPopup();
     });
   </script>
+  <script src="/units-toggle.js" defer></script>
+  <script src="/live-passes.js" defer></script>
 </body>
 </html>

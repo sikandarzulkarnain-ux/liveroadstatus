@@ -485,6 +485,11 @@
       color: var(--closed);
     }
 
+    .status-unverified {
+      background-color: #f1f5f9;
+      color: #475569;
+    }
+
     /* FILTER CHIPS */
     .filter-bar {
       display: flex;
@@ -1847,8 +1852,8 @@
         </div>
       </div>
 
-      <a href="#live-status" class="hero-pill-link" onclick="quickFilter('Stelvio')">
-        Today: Stelvio Pass, Italy · open · 7 °C &rsaquo;
+      <a href="#live-status" class="hero-pill-link" onclick="resetFilter()">
+        Live: Checking official DOT feeds &amp; summit weather &rsaquo;
       </a>
     </div>
   </section>
@@ -1883,135 +1888,136 @@
         <button class="filter-chip" data-filter="open" onclick="setStatusFilter('open', this)">Open</button>
         <button class="filter-chip" data-filter="restricted" onclick="setStatusFilter('restricted', this)">Restricted</button>
         <button class="filter-chip" data-filter="closed" onclick="setStatusFilter('closed', this)">Closed</button>
+        <button class="filter-chip" data-filter="unverified" onclick="setStatusFilter('unverified', this)">Unverified</button>
       </div>
 
-      <!-- 8 Pass Cards Grid matching exact screenshot -->
+      <!-- 8 Featured Pass Cards Grid (Hydrated live via /api/passes) -->
       <div class="pass-grid" id="passCardGrid">
         
-        <!-- Card 1: Rohtang Pass -->
-        <article class="card-base pass-card" data-status="restricted" data-name="rohtang pass india" data-verified-at="2026-10-23T11:30:21.499Z">
-          <div class="pass-thumb thumb-brown">
-            <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
-            <span class="status-pill status-restricted pass-thumb-pill">Restricted</span>
-          </div>
-          <div class="pass-body">
-            <h3 class="pass-name">Rohtang Pass</h3>
-            <div class="pass-details">India · 3,978 m · 4 °C</div>
-            <div class="pass-footer">
-              <span class="live-dot"></span>
-              <span>Updated 18 min ago</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 2: Khardung La -->
-        <article class="card-base pass-card" data-status="open" data-name="khardung la india" data-verified-at="2026-10-23T11:06:21.511Z">
+        <!-- Card 1: Donner Summit -->
+        <article class="card-base pass-card" data-pass-slug="donner-summit" data-status="unverified" data-name="donner summit donner pass united states california">
           <div class="pass-thumb thumb-bluegrey">
             <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
-            <span class="status-pill status-open pass-thumb-pill">Open</span>
+            <span class="status-pill status-unverified pass-thumb-pill">Checking...</span>
           </div>
           <div class="pass-body">
-            <h3 class="pass-name">Khardung La</h3>
-            <div class="pass-details">India · 5,359 m · -2 °C</div>
+            <h3 class="pass-name">Donner Summit (Donner Pass)</h3>
+            <div class="pass-details">United States · 2,212 m · Loading weather...</div>
             <div class="pass-footer">
               <span class="live-dot"></span>
-              <span>Updated 42 min ago</span>
+              <span>Syncing Caltrans DOT feed...</span>
             </div>
           </div>
         </article>
 
-        <!-- Card 3: Stelvio Pass -->
-        <article class="card-base pass-card" data-status="open" data-name="stelvio pass italy" data-verified-at="2026-10-23T11:40:21.511Z">
-          <div class="pass-thumb thumb-terracotta">
-            <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
-            <span class="status-pill status-open pass-thumb-pill">Open</span>
-          </div>
-          <div class="pass-body">
-            <h3 class="pass-name">Stelvio Pass</h3>
-            <div class="pass-details">Italy · 2,757 m · 7 °C</div>
-            <div class="pass-footer">
-              <span class="live-dot"></span>
-              <span>Updated 9 min ago</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 4: Baralacha La -->
-        <article class="card-base pass-card" data-status="closed" data-name="baralacha la india">
+        <!-- Card 2: Tioga Pass -->
+        <article class="card-base pass-card" data-pass-slug="tioga-pass" data-status="unverified" data-name="tioga pass united states california">
           <div class="pass-thumb thumb-teal">
             <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
-            <span class="status-pill status-closed pass-thumb-pill">Closed</span>
+            <span class="status-pill status-unverified pass-thumb-pill">Checking...</span>
           </div>
           <div class="pass-body">
-            <h3 class="pass-name">Baralacha La</h3>
-            <div class="pass-details">India · 4,890 m · -6 °C</div>
+            <h3 class="pass-name">Tioga Pass</h3>
+            <div class="pass-details">United States · 3,031 m · Loading weather...</div>
             <div class="pass-footer">
               <span class="live-dot"></span>
-              <span>Updated 1 hr ago</span>
+              <span>Syncing NPS Yosemite feed...</span>
             </div>
           </div>
         </article>
 
-        <!-- Card 5: Trail Ridge Road -->
-        <article class="card-base pass-card" data-status="open" data-name="trail ridge road usa" data-verified-at="2026-10-23T10:53:21.511Z">
-          <div class="pass-thumb thumb-bluegrey">
+        <!-- Card 3: Trail Ridge Road -->
+        <article class="card-base pass-card" data-pass-slug="trail-ridge-road" data-status="unverified" data-name="trail ridge road united states colorado">
+          <div class="pass-thumb thumb-ochre">
             <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
-            <span class="status-pill status-open pass-thumb-pill">Open</span>
+            <span class="status-pill status-unverified pass-thumb-pill">Checking...</span>
           </div>
           <div class="pass-body">
             <h3 class="pass-name">Trail Ridge Road</h3>
-            <div class="pass-details">USA · 3,713 m · 5 °C</div>
+            <div class="pass-details">United States · 3,713 m · Loading weather...</div>
             <div class="pass-footer">
               <span class="live-dot"></span>
-              <span>Updated 25 min ago</span>
+              <span>Syncing NPS RMNP feed...</span>
             </div>
           </div>
         </article>
 
-        <!-- Card 6: Sani Pass -->
-        <article class="card-base pass-card" data-status="restricted" data-name="sani pass" data-verified-at="2026-10-23T09:48:21.511Z">
-          <div class="pass-thumb thumb-ochre">
-            <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
-            <span class="status-pill status-restricted pass-thumb-pill">Restricted</span>
-          </div>
-          <div class="pass-body">
-            <h3 class="pass-name">Sani Pass</h3>
-            <div class="pass-details">South Africa · 2,876 m · 9 °C</div>
-            <div class="pass-footer">
-              <span class="live-dot"></span>
-              <span>Updated 2 hr ago</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 7: Furka Pass -->
-        <article class="card-base pass-card" data-status="open" data-name="furka pass switzerland" data-verified-at="2026-10-23T11:34:21.511Z">
+        <!-- Card 4: Rogers Pass -->
+        <article class="card-base pass-card" data-pass-slug="rogers-pass" data-status="unverified" data-name="rogers pass canada british columbia">
           <div class="pass-thumb thumb-green">
             <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
-            <span class="status-pill status-open pass-thumb-pill">Open</span>
+            <span class="status-pill status-unverified pass-thumb-pill">Checking...</span>
+          </div>
+          <div class="pass-body">
+            <h3 class="pass-name">Rogers Pass</h3>
+            <div class="pass-details">Canada · 1,330 m · Loading weather...</div>
+            <div class="pass-footer">
+              <span class="live-dot"></span>
+              <span>Syncing DriveBC Open511...</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Rohtang Pass -->
+        <article class="card-base pass-card" data-pass-slug="rohtang-pass" data-status="unverified" data-name="rohtang pass india himachal pradesh">
+          <div class="pass-thumb thumb-brown">
+            <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
+            <span class="status-pill status-unverified pass-thumb-pill">Checking...</span>
+          </div>
+          <div class="pass-body">
+            <h3 class="pass-name">Rohtang Pass</h3>
+            <div class="pass-details">India · 3,978 m · Loading weather...</div>
+            <div class="pass-footer">
+              <span class="live-dot"></span>
+              <span>Syncing summit weather...</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: Khardung La -->
+        <article class="card-base pass-card" data-pass-slug="khardung-la" data-status="unverified" data-name="khardung la india ladakh">
+          <div class="pass-thumb thumb-bluegrey">
+            <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
+            <span class="status-pill status-unverified pass-thumb-pill">Checking...</span>
+          </div>
+          <div class="pass-body">
+            <h3 class="pass-name">Khardung La</h3>
+            <div class="pass-details">India · 5,359 m · Loading weather...</div>
+            <div class="pass-footer">
+              <span class="live-dot"></span>
+              <span>Syncing summit weather...</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 7: Stelvio Pass -->
+        <article class="card-base pass-card" data-pass-slug="stelvio-pass" data-status="unverified" data-name="stelvio pass italy lombardy">
+          <div class="pass-thumb thumb-terracotta">
+            <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
+            <span class="status-pill status-unverified pass-thumb-pill">Checking...</span>
+          </div>
+          <div class="pass-body">
+            <h3 class="pass-name">Stelvio Pass</h3>
+            <div class="pass-details">Italy · 2,757 m · Loading weather...</div>
+            <div class="pass-footer">
+              <span class="live-dot"></span>
+              <span>Syncing summit weather...</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 8: Furka Pass -->
+        <article class="card-base pass-card" data-pass-slug="furka-pass" data-status="unverified" data-name="furka pass switzerland uri">
+          <div class="pass-thumb thumb-teal">
+            <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
+            <span class="status-pill status-unverified pass-thumb-pill">Checking...</span>
           </div>
           <div class="pass-body">
             <h3 class="pass-name">Furka Pass</h3>
-            <div class="pass-details">Switzerland · 2,429 m · 6 °C</div>
+            <div class="pass-details">Switzerland · 2,429 m · Loading weather...</div>
             <div class="pass-footer">
               <span class="live-dot"></span>
-              <span>Updated 14 min ago</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 8: Pamir Highway -->
-        <article class="card-base pass-card" data-status="restricted" data-name="pamir highway tajikistan" data-verified-at="2026-10-23T08:48:21.511Z">
-          <div class="pass-thumb thumb-teal">
-            <svg class="pass-thumb-svg"><use href="#topo-pattern"/></svg>
-            <span class="status-pill status-restricted pass-thumb-pill">Restricted</span>
-          </div>
-          <div class="pass-body">
-            <h3 class="pass-name">Pamir Highway</h3>
-            <div class="pass-details">Tajikistan · 4,275 m · -4 °C</div>
-            <div class="pass-footer">
-              <span class="live-dot"></span>
-              <span>Updated 3 hr ago</span>
+              <span>Syncing summit weather...</span>
             </div>
           </div>
         </article>
@@ -3627,6 +3633,7 @@
 })();
 </script>
   <script src="/units-toggle.js" defer></script>
+  <script src="/live-passes.js" defer></script>
   <script src="/ads.js" defer></script>
 </body>
 </html>
